@@ -21,6 +21,8 @@ function init()
 {
     state = menu
 
+    button.color = 'blue'
+
     boss.color = 'red'
     boss.h = 150
     boss.w = 150
@@ -80,7 +82,7 @@ function init()
 init();
 
 function menu(){
-    
+
     if(clicked(button))
     {
         state = game;
