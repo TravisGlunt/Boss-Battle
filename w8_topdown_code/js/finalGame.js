@@ -9,6 +9,7 @@ var movePosition = new GameObject()
 var movePositions = []
 var avatar = new GameObject();
 var boss = new GameObject();
+var button = new GameObject();
 
 function main()
 {
@@ -18,7 +19,7 @@ function main()
 
 function init()
 {
-    state = game
+    state = menu
 
     boss.color = 'red'
     boss.h = 150
@@ -78,6 +79,15 @@ function init()
 
 init();
 
+function menu(){
+    
+    if(clicked(button))
+    {
+        state = game;
+    }
+    button.render()
+}
+
 function game()
 {
     if (q){
@@ -114,4 +124,14 @@ function game()
 
    avatar.render()
    boss.render()
+}
+
+function win()
+{
+
+}
+
+function lose()
+{
+
 }
