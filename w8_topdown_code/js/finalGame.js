@@ -6,15 +6,15 @@ var timer = setInterval(main, fps)
 //setup
 var state;
 var movePosition = new GameObject()
-var movePositions = []
+var movePositions = [];
 var avatar = new GameObject();
 var boss = new GameObject();
 var button = new GameObject();
 var timer = 6000
 var attack = new GameObject()
-var attacks = []
+var attacks = [];
 var attackIndicator = new GameObject()
-var attackIndicators = []
+var attackIndicators = [];
 
 function main()
 {
@@ -31,9 +31,11 @@ function init()
     boss.color = 'red'
     boss.h = 150
     boss.w = 150
+    
     avatar.color = 'blue'
     avatar.h = 25
     avatar.w = 25
+    
     movePositions[0] = new GameObject()
     movePositions[0].x  =  100;
     movePositions[0].y  =  350;
@@ -75,6 +77,14 @@ function init()
     movePositions[5].color  =  `black`;
     movePositions[5].h  =  10;
     movePositions[5].w  =  10;
+
+    attackIndicators[0] = new GameObject()
+    attackIndicators[0].x  =  50;
+    attackIndicators[0].y  =  350;
+    attackIndicators[0].color  =  `red`;
+    attackIndicators[0].h  =  15;
+    attackIndicators[0].w  =  15;
+
 
     avatar.x = movePositions[1].x
     avatar.y = movePositions[1].y
