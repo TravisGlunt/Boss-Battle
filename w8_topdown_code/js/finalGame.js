@@ -10,11 +10,54 @@ var movePositions = [];
 var avatar = new GameObject();
 var boss = new GameObject();
 var button = new GameObject();
-var timer = 6000
+var timer = 6000;
 var attack = new GameObject()
 var attacks = [];
 var attackIndicator = new GameObject()
 var attackIndicators = [];
+var attackTimer = 180;
+var attackTimer1 = 1200;
+var attackTimer2 = 250;
+var attackIndicatorPos = [{x:50,y:350},{x:50,y:480},{x:245,y:550},{x:100,y:550},{x:395,y:550}];
+
+function buildAttacks(){
+    attacks[0] = new GameObject();
+    attacks[0].x = 10000;//250-5;
+    attacks[0].y = 350;
+    attacks[0].w = 350;
+    attacks[0].h = 100;
+    attacks[0].color = "red";
+
+    attacks[1] = new GameObject();
+    attacks[1].x = 10000;//250-5;
+    attacks[1].y = 480;
+    attacks[1].w = 350;
+    attacks[1].h = 100;
+    attacks[1].color = "red";
+
+    attacks[2] = new GameObject();
+    attacks[2].x = 10000;//100;
+    attacks[2].y = 420;
+    attacks[2].w = 75;
+    attacks[2].h = 200;
+    attacks[2].color = "red";
+
+    attacks[3] = new GameObject();
+    attacks[3].x = 10000;//250-5;
+    attacks[3].y = 420;
+    attacks[3].w = 75;
+    attacks[3].h = 200;
+    attacks[3].color = "red";
+
+    attacks[4] = new GameObject();
+    attacks[4].x = 10000;//395;
+    attacks[4].y = 420;
+    attacks[4].w = 75;
+    attacks[4].h = 200;
+    attacks[4].color = "red";
+}
+
+buildAttacks();
 
 function main()
 {
@@ -79,11 +122,39 @@ function init()
     movePositions[5].w  =  10;
 
     attackIndicators[0] = new GameObject()
-    attackIndicators[0].x  =  50;
+    attackIndicators[0].x  =  1000;
     attackIndicators[0].y  =  350;
     attackIndicators[0].color  =  `red`;
     attackIndicators[0].h  =  15;
     attackIndicators[0].w  =  15;
+    
+    attackIndicators[1] = new GameObject()
+    attackIndicators[1].x  =  1000;
+    attackIndicators[1].y  =  480;
+    attackIndicators[1].color  =  `red`;
+    attackIndicators[1].h  =  15;
+    attackIndicators[1].w  =  15;
+    
+    attackIndicators[2] = new GameObject()
+    attackIndicators[2].x  =  250-5;
+    attackIndicators[2].y  =  1000;
+    attackIndicators[2].color  =  `red`;
+    attackIndicators[2].h  =  15;
+    attackIndicators[2].w  =  15;
+    
+    attackIndicators[3] = new GameObject()
+    attackIndicators[3].x  =  100;
+    attackIndicators[3].y  =  1000;
+    attackIndicators[3].color  =  `red`;
+    attackIndicators[3].h  =  15;
+    attackIndicators[3].w  =  15;
+    
+    attackIndicators[4] = new GameObject()
+    attackIndicators[4].x  =  395;
+    attackIndicators[4].y  =  1000;
+    attackIndicators[4].color  =  `red`;
+    attackIndicators[4].h  =  15;
+    attackIndicators[4].w  =  15;
 
 
     avatar.x = movePositions[1].x
@@ -144,6 +215,32 @@ function game()
    {
         movePositions[i].render()
    }
+//generates attack indicators
+for(let i=0;i< attackIndicators.length; i++)
+   {
+        attackIndicators[i].render()
+   }
+   console.log(attackTimer);
+   if(attackTimer == 0 && attackOn){
+    // attackIndicators[0].x = 50
+    // attackIndicators[1].x = 50;
+    // attackIndicators[1].y = 480;
+    // attackIndicators[2].x = 250-5;
+    // attackIndicators[2].y = 550;
+    // attackIndicators[3].y = 550
+    // attackIndicators[4].x = 395
+    // attackIndicators[4].y = 550
+    let attack = Math.round(rand(0,4));
+    console.log(attack, attackIndicatorPos[attack].y);
+    attackIndicators[attack].x = attackIndicatorPos[attack].x;
+    attackIndicators[attack].y = attackIndicatorPos[attack].y;
+    attackOn = false;
+   }
+
+   
+   for(let i=0;i< attacks.length; i++){
+        attacks[i].render();
+   }
 //hitbox code
    var hitBox = avatar.x < attack.x + 25 &&
                 avatar.x + 25 > attack.x &&
@@ -166,7 +263,26 @@ function game()
             ctx.fillText(timerText, c.width / 2 - (ctx.measureText
                 (timerText).width / 2), c.height / 2 - 250);
             timer -= 1
+    
+    
+    if(attackTimer >= 0){
+       // attackTimer = 3000
+       attackTimer -= 1
+       attackOn = true;
+    }
+    
+    attackTimer1 -= 1
+    if(attackTimer1 == 0){
+        attackTimer1 = 1000
+    }
+    
+    attackTimer2 -= 2
+    if(attackTimer2 == 0){
+        attackTimer2 = 1500
+    }
 }
+
+var attackOn = false;
 
 function win()
 {
